@@ -27,6 +27,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--fog);
   background:
@@ -68,11 +70,12 @@ a {
 .nav-content {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+  padding: 0.85rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
 }
 
 .logo {
@@ -86,12 +89,16 @@ a {
 .nav-meta {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
   color: var(--mist);
   font-size: 0.85rem;
+  min-width: 0;
 }
 
 .nav-site {
+  display: none;
   text-decoration: none;
   color: var(--mist);
 }
@@ -103,17 +110,20 @@ a {
 .slide {
   display: none;
   min-height: 100vh;
-  padding: 5.5rem 1.25rem 6rem;
+  min-height: 100dvh;
+  padding: 5.25rem 1rem calc(6.75rem + env(safe-area-inset-bottom));
+  overflow-x: clip;
 }
 
 .slide.active {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .slide-content {
   max-width: var(--max);
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
@@ -149,7 +159,7 @@ a {
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  min-height: min(78vh, 720px);
+  min-height: 0;
   display: grid;
   align-items: end;
 }
@@ -191,7 +201,8 @@ a {
   display: grid;
   gap: 1.25rem;
   align-items: end;
-  padding: 2.5rem 1.5rem 2rem;
+  min-width: 0;
+  padding: 1.5rem 1.1rem 1.35rem;
 }
 
 .cover-copy {
@@ -206,8 +217,9 @@ a {
 
 .cover-product {
   margin: 0;
-  justify-self: end;
-  width: min(240px, 55vw);
+  justify-self: start;
+  width: min(240px, 70%);
+  max-width: 100%;
   text-align: center;
 }
 
@@ -270,6 +282,7 @@ a {
   display: grid;
   gap: 0.9rem;
   margin-top: 1.75rem;
+  min-width: 0;
 }
 
 .grid-3.compact {
@@ -336,8 +349,37 @@ a {
 
 .split {
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
   align-items: center;
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.product-shot {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #05080c;
+}
+
+.product-shot img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.slide-content > .card {
   margin-top: 1.5rem;
 }
 
@@ -506,6 +548,7 @@ a {
   color: var(--cyan);
   text-decoration: none;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .contact a:hover {
@@ -516,6 +559,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   margin-top: 0.5rem;
   min-height: 44px;
   padding: 0.65rem 1rem;
@@ -529,13 +573,17 @@ a {
 .slide-controls {
   position: fixed;
   left: 50%;
-  bottom: 1.25rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.55rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+  padding: 0.35rem 0.4rem;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(7, 11, 15, 0.9);
@@ -543,14 +591,16 @@ a {
 }
 
 .control-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--paper);
   cursor: pointer;
   font: inherit;
+  touch-action: manipulation;
 }
 
 .control-btn:disabled {
@@ -560,25 +610,84 @@ a {
 
 .slide-indicators {
   display: flex;
-  gap: 0.4rem;
+  gap: 0;
+  min-width: 0;
 }
 
 .indicator {
+  width: 22px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+}
+
+.indicator::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 0;
-  padding: 0;
   background: rgba(242, 247, 250, 0.25);
-  cursor: pointer;
+  transform: translate(-50%, -50%);
 }
 
 .indicator.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.indicator.active::after {
   background: var(--cyan);
   box-shadow: 0 0 10px rgba(94, 234, 212, 0.5);
 }
 
 @media (min-width: 800px) {
+  .nav-content {
+    flex-wrap: nowrap;
+    padding: 0.85rem 1.25rem;
+  }
+
+  .nav-site {
+    display: inline;
+  }
+
+  .slide {
+    padding: 5.5rem 1.25rem 6.5rem;
+  }
+
+  .slide.active {
+    align-items: center;
+  }
+
+  .cover {
+    min-height: min(78vh, 720px);
+  }
+
+  .cover-layout {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .cover-product {
+    justify-self: end;
+    width: min(240px, 55vw);
+  }
+
+  .split {
+    gap: 2rem;
+  }
+
+  .btn {
+    width: auto;
+  }
+
   .grid-3 {
     grid-template-columns: repeat(3, 1fr);
   }
