@@ -342,8 +342,7 @@ a {
 .section-muted > .gallery,
 .section-muted > .contact-row,
 .section-muted > .gaia-showcase {
-  max-width: min(var(--max), 100%);
-  min-width: 0;
+  max-width: var(--max);
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
@@ -538,9 +537,6 @@ a {
 }
 
 .video-shell {
-  width: 100%;
-  max-width: min(var(--max), 100%);
-  min-width: 0;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -550,12 +546,8 @@ a {
 
 .video-shell video {
   width: 100%;
-  max-width: 100%;
-  height: auto;
-  min-width: 0;
   display: block;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
   background: #000;
 }
 
