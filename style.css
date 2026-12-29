@@ -544,6 +544,10 @@ a {
   box-shadow: var(--shadow);
 }
 
+.section > .video-shell {
+  margin-bottom: 2.5rem;
+}
+
 .video-shell video {
   width: 100%;
   display: block;
