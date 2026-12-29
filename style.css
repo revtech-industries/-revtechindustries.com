@@ -41,8 +41,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img {
+img,
+video {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -537,6 +539,10 @@ a {
 }
 
 .video-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -550,9 +556,20 @@ a {
 
 .video-shell video {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   display: block;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
   background: #000;
+  vertical-align: top;
+}
+
+@media (max-width: 759px) {
+  .video-shell {
+    border-radius: 16px;
+  }
 }
 
 .evolution {
